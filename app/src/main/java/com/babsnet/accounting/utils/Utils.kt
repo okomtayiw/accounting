@@ -125,7 +125,6 @@ object Utils {
 
 
     fun showLoading(progressBar: ProgressBar) {
-        (progressBar.parent as? View)?.visibility = View.VISIBLE
         progressBar.visibility = View.VISIBLE
     }
 
@@ -135,10 +134,9 @@ object Utils {
 
 
     fun hideLoading(progressBar: ProgressBar) {
-        Handler(Looper.getMainLooper()).postDelayed({
+        Handler(Looper.getMainLooper()).post {
             progressBar.visibility = View.GONE
-            (progressBar.parent as? View)?.visibility = View.GONE
-        }, 3000)
+        }
     }
 
     private fun currentLocale(context: Context): Locale {

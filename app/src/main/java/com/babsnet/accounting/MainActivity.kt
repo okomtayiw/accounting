@@ -7,7 +7,6 @@ import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.view.WindowCompat
 import androidx.core.view.GravityCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
@@ -20,6 +19,7 @@ import com.babsnet.accounting.repository.AccountRepository
 import com.babsnet.accounting.utils.CurrencyFormatUtil
 import com.babsnet.accounting.utils.CurrencyPreference
 import com.babsnet.accounting.utils.LanguagePreference
+import com.babsnet.accounting.utils.SystemBarsHelper
 import com.babsnet.accounting.utils.ThemePreference
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -37,11 +37,16 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         LanguagePreference.applySavedLanguage(this)
         super.onCreate(savedInstanceState)
+        SystemBarsHelper.enableEdgeToEdge(this)
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        WindowCompat.setDecorFitsSystemWindows(window, true)
+        SystemBarsHelper.applySystemBarsPadding(
+            binding.root,
+            binding.mainContent,
+            binding.drawerContent
+        )
 
         val db = AppDatabase.getDatabase(applicationContext)
         val accountDao = db.accountDao()
@@ -187,9 +192,9 @@ class MainActivity : AppCompatActivity() {
             getString(R.string.language_english),
             getString(R.string.language_indonesian)
         )
-        val languageTags = listOf("", "en", "in")
+        val languageTags = listOf("", "en", "id")
         val currentLanguageTag = LanguagePreference.getSavedLanguageTag(this)
-        val normalizedCurrentTag = if (currentLanguageTag == "id") "in" else currentLanguageTag
+        val normalizedCurrentTag = if (currentLanguageTag == "in") "id" else currentLanguageTag
         val currentSelection = languageTags.indexOf(normalizedCurrentTag).coerceAtLeast(0)
         var selectedIndex = currentSelection
 

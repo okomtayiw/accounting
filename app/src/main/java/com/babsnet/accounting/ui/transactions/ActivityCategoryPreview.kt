@@ -35,12 +35,13 @@ class ActivityCategoryPreview : AppCompatActivity() {
     @SuppressLint("SetTextI18n")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        SystemBarsHelper.enableEdgeToEdge(this)
 
 
         binding = ActivityCategoryPreviewBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        SystemBarsHelper.applySystemBarsPadding(this, binding.root)
+        SystemBarsHelper.applySystemBarsPadding(binding.root)
 
 
         binding.hScroll.post { binding.hScroll.scrollTo(0, 0) }

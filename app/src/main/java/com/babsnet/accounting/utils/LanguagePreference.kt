@@ -14,7 +14,7 @@ object LanguagePreference {
 
     private fun normalizeLanguageTag(languageTag: String): String {
         return when (languageTag) {
-            "id" -> "in"
+            "in" -> "id"
             else -> languageTag
         }
     }

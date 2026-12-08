@@ -3,13 +3,13 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/drawer_layout"
-    android:fitsSystemWindows="true"
     android:background="@color/category_screen_bg"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <!-- MAIN CONTENT -->
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main_content"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/category_screen_bg">
@@ -49,6 +49,7 @@
 
     <!-- DRAWER MENU -->
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/drawer_content"
         android:layout_width="304dp"
         android:layout_height="match_parent"
         android:layout_marginTop="10dp"

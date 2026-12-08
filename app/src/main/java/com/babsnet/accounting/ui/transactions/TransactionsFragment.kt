@@ -81,6 +81,11 @@ class TransactionsFragment : Fragment() {
                 }
 
                 val allOptions = listOf(
+                    Account(
+                        accountId = 0,
+                        accountName = getString(R.string.all_categories),
+                        accountType = "Report"
+                    ),
                     Account(accountId = -1, accountName = "Ledger", accountType = "Report"),
                     Account(accountId = -2, accountName = "Laba Rugi", accountType = "Report"),
                     Account(accountId = -3, accountName = "Neraca", accountType = "Report")
