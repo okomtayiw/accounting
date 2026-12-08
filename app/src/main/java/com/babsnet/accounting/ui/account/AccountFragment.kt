@@ -1,5 +1,6 @@
 package com.babsnet.accounting.ui.account
 
+import android.util.Log
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -26,13 +27,15 @@ import com.babsnet.accounting.utils.AccountLocalizationUtil
 import com.babsnet.accounting.utils.GenericViewModelFactory
 import com.babsnet.accounting.utils.Utils
 import com.babsnet.accounting.viewModel.AccountViewModel
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class AccountFragment : Fragment() {
+
+    companion object {
+        private const val TAG = "AccountDelete"
+    }
 
     private var _binding: FragmentAccountBinding? = null
     private lateinit var accountViewModel: AccountViewModel
@@ -75,28 +78,54 @@ class AccountFragment : Fragment() {
                 findNavController().navigate(R.id.action_to_accountInputFragment, bundle)
             },
             onDeleteClick = { account ->
-                Utils.showLoading(binding.progressBar)
-                CoroutineScope(Dispatchers.Main).launch {
-                    delay(2000)
-                    val ledgers = accountViewModel.checkLedgerByAccountId(account)
-                    if (ledgers.isNotEmpty()) {
-                        Toast.makeText(
-                            requireContext(),
-                            getString(R.string.toast_account_in_use),
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    } else {
-                        accountViewModel.delete(account)
-                        Toast.makeText(
-                            requireContext(),
-                            getString(
-                                R.string.toast_account_deleted,
-                                AccountLocalizationUtil.localizeAccountName(requireContext(), account)
-                            ),
-                            Toast.LENGTH_SHORT
-                        ).show()
+                Log.d(TAG, "Delete requested for accountId=${account.accountId}, name=${account.accountName}")
+                Utils.showDeleteConfirmationDialog(requireContext()) {
+                    viewLifecycleOwner.lifecycleScope.launch {
+                        Utils.showLoading(binding.progressBar)
+                        try {
+                            Log.d(TAG, "Delete confirmed for accountId=${account.accountId}")
+                            val ledgers = withContext(Dispatchers.IO) {
+                                accountViewModel.checkLedgerByAccountId(account)
+                            }
+                            Log.d(TAG, "Ledger usage count for accountId=${account.accountId}: ${ledgers.size}")
+                            if (ledgers.isNotEmpty()) {
+                                Log.w(TAG, "Delete blocked because accountId=${account.accountId} is used by ${ledgers.size} ledger rows")
+                                Toast.makeText(
+                                    requireContext(),
+                                    getString(R.string.toast_account_in_use),
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            } else {
+                                val deleteResult = withContext(Dispatchers.IO) {
+                                    accountViewModel.deleteAccount(account)
+                                }
+
+                                deleteResult.onSuccess {
+                                    Log.i(TAG, "Delete success for accountId=${account.accountId}")
+                                    Toast.makeText(
+                                        requireContext(),
+                                        getString(
+                                            R.string.toast_account_deleted,
+                                            AccountLocalizationUtil.localizeAccountName(requireContext(), account)
+                                        ),
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }.onFailure { error ->
+                                    Log.e(TAG, "Delete failed for accountId=${account.accountId}", error)
+                                    Toast.makeText(
+                                        requireContext(),
+                                        getString(
+                                            R.string.toast_account_delete_failed,
+                                            error.localizedMessage ?: getString(R.string.error_unknown)
+                                        ),
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
+                            }
+                        } finally {
+                            Utils.hideLoading(binding.progressBar)
+                        }
                     }
-                    Utils.hideLoading(binding.progressBar)
                 }
             }
         )

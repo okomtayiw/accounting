@@ -34,11 +34,12 @@ class ActivityBalanceSheetPreview : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        SystemBarsHelper.enableEdgeToEdge(this)
 
         binding = ActivityBalanceSheetPreviewBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        SystemBarsHelper.applySystemBarsPadding(this, binding.root)
+        SystemBarsHelper.applySystemBarsPadding(binding.root)
 
         binding.rvLines.layoutManager = LinearLayoutManager(this)
         val formatNumber: (Double) -> String = { value ->

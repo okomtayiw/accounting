@@ -1,5 +1,5 @@
 [versions]
-agp = "8.7.3"
+agp = "8.10.1"
 core = "1.52.0"
 coreVersion = "1.52.0"
 drawerlayout = "1.2.0"

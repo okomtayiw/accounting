@@ -128,6 +128,7 @@
     <string name="app_tagline">Ruang kerja keuangan sederhana</string>
     <string name="toast_account_in_use">Akun tidak dapat dihapus karena sudah digunakan untuk data transaksi</string>
     <string name="toast_account_deleted">Akun dihapus: %1$s</string>
+    <string name="toast_account_delete_failed">Gagal menghapus akun: %1$s</string>
     <string name="toast_account_added">Akun berhasil ditambahkan</string>
     <string name="toast_account_updated">Akun berhasil diperbarui</string>
     <string name="toast_journal_saved">Jurnal berhasil disimpan</string>
@@ -150,6 +151,7 @@
     <string name="error_no_viewer_app">Aplikasi pembuka file tidak tersedia</string>
     <string name="error_create_download_file">Gagal membuat file di folder Download</string>
     <string name="error_open_output_stream">Gagal membuka output stream</string>
+    <string name="error_unknown">Error tidak diketahui</string>
     <string name="delete_confirmation">Konfirmasi Hapus</string>
     <string name="delete_confirmation_message">Apakah Anda yakin ingin menghapus data ini?</string>
     <string name="failed_create_excel">Gagal membuat Excel: %1$s</string>

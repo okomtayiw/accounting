@@ -1,6 +1,7 @@
 package com.babsnet.accounting.repository
 
 import android.content.Context
+import android.util.Log
 import com.babsnet.accounting.data.dao.AccountDao
 import com.babsnet.accounting.data.dao.LedgerDao
 import com.babsnet.accounting.data.entity.Account
@@ -12,6 +13,10 @@ import java.util.Date
 
 data class AccountRepository(private val accountDao:AccountDao,
                              private val ledgerDao: LedgerDao) {
+    companion object {
+        private const val TAG = "AccountRepository"
+    }
+
     // gatAllData
     val allAccount: Flow<List<Account>> = accountDao.getAllAccounts()
 
@@ -26,7 +31,8 @@ data class AccountRepository(private val accountDao:AccountDao,
     }
 
     suspend fun delete(account: Account) {
-        return accountDao.deleteAccount(account);
+        Log.d(TAG, "Deleting accountId=${account.accountId}, name=${account.accountName}")
+        return accountDao.deleteAccount(account)
     }
 
     suspend fun update(account: Account) {
@@ -38,7 +44,9 @@ data class AccountRepository(private val accountDao:AccountDao,
     }
 
     suspend fun getLedgerByAccountId(accountId: Int): List<Ledger> {
-        return ledgerDao.getLedgerByAccountId(accountId)
+        val ledgers = ledgerDao.getLedgerByAccountId(accountId)
+        Log.d(TAG, "Found ${ledgers.size} ledgers for accountId=$accountId")
+        return ledgers
     }
 
 

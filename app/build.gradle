@@ -17,12 +17,12 @@ static def generateVersionCode() {
 
 android {
     namespace = 'com.babsnet.accounting'
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.babsnet.accounting"
         minSdk = 23
-        targetSdk = 35
+        targetSdk = 36
         versionCode = generateVersionCode()
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -94,11 +94,6 @@ android {
         }
     }
 
-    java {
-        toolchain {
-            languageVersion.set(JavaLanguageVersion.of(17))
-        }
-    }
 }
 
 dependencies {

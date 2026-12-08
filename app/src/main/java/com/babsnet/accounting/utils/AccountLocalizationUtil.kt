@@ -19,6 +19,8 @@ object AccountLocalizationUtil {
         "Hiburan" to R.string.account_entertainment,
         "Pendidikan" to R.string.account_education,
         "Pendapatan" to R.string.account_income,
+        "All Categories" to R.string.all_categories,
+        "Semua Kategori" to R.string.all_categories,
         "Ledger" to R.string.report_option_ledger,
         "Laba Rugi" to R.string.report_option_profit_loss,
         "Neraca" to R.string.report_option_balance_sheet

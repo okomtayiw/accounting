@@ -34,11 +34,12 @@ class ActivityProfitLossPreview : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        SystemBarsHelper.enableEdgeToEdge(this)
 
         binding = ActivityProfitLossPreviewBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        SystemBarsHelper.applySystemBarsPadding(this, binding.root)
+        SystemBarsHelper.applySystemBarsPadding(binding.root)
 
         val formatNumber: (Double) -> String = { value ->
             CurrencyFormatUtil.formatCurrency(this, value)
